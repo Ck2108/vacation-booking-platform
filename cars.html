@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Cars</title>
+  <link rel="stylesheet" href="mystyle.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+</head>
+<body class="crimson-text-regular">
+  <div class="header">
+    <h1>Cars</h1>
+    <div id="datetime"></div>
+  </div>
+  <div class="nav">
+    <a href="index.html">Home</a>
+  <a href="book.html">Book</a>
+    <a href="stays.html">Stays</a>
+    <a href="cars.html">Cars</a>
+    <a href="cruises.html">Cruises</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+  <div class="container">
+    <div class="side"><p>Car types</p></div>
+    <div class="main">
+      <div id="carsFormContainer"></div>
+      <div id="carsErrors"></div>
+      <div id="carsResult"></div>
+    </div>
+  </div>
+  <div class="footer">Project Partners : Chinmayee Kale, Himanshu Goswami, Atman Italiya</div>
+  <script src="scripts.js"></script>
+  <script>
+    const container = document.getElementById('carsFormContainer');
+    const form = document.createElement('form'); form.id='carsForm';
+    form.innerHTML = `
+      <label>City <input name='city' type='text' required></label>
+      <label>Type of car
+        <select name='type'>
+          <option value='economy'>Economy</option>
+          <option value='suv'>SUV</option>
+          <option value='compact'>Compact</option>
+          <option value='midsize'>Midsize</option>
+        </select>
+      </label>
+      <div class='row'>
+        <label>Pick-up <input name='checkin' type='date' required></label>
+        <label>Drop-off <input name='checkout' type='date' required></label>
+      </div>
+      <button type='submit'>Submit</button>
+    `;
+    container.appendChild(form);
+    document.getElementById('carsForm').addEventListener('submit',function(ev){
+      ev.preventDefault();
+      const f = ev.target;
+      const city = f.city.value.trim();
+      const checkin = f.checkin.value; const checkout = f.checkout.value;
+      const errors = [];
+      const min = new Date('2024-09-01'); const max = new Date('2024-12-01');
+      if(!checkin) errors.push('Check-in date is required.');
+      if(!checkout) errors.push('Check-out date is required.');
+      const ci = new Date(checkin); const co = new Date(checkout);
+      if(checkin){ if(isNaN(ci) || ci < min || ci > max) errors.push('Check-in must be between Sep 1 and Dec 1, 2024'); }
+      if(checkout){ if(isNaN(co) || co < min || co > max) errors.push('Check-out must be between Sep 1 and Dec 1, 2024'); }
+      if(checkin && checkout && !isNaN(ci) && !isNaN(co) && co < ci) errors.push('Check-out must be the same day or after check-in.');
+      const types = ['economy','suv','compact','midsize'];
+      if(!types.includes(f.type.value)) errors.push('Type of car must be economy, SUV, Compact or midsize');
+      if(!isValidStateCity(city)) errors.push('City must be in Texas or California');
+      const out = document.getElementById('carsErrors'); out.innerHTML='';
+      if(errors.length){ errors.forEach(e=>{ const p=document.createElement('p'); p.className='error'; p.textContent=e; out.appendChild(p); }); return false; }
+      showCarsResult({ city, type: f.type.value, checkin, checkout });
+      return true;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <title>Book</title>
+  <link rel="stylesheet" href="mystyle.css" />
+</head>
+<body>
+  <div class="header">
+    <h1 class="crimson-text-bold">Book Flights</h1>
+    <div class="crimson-text-bold"id="datetime"></div>
+  </div>
+  <div class="nav crimson-text-regular">
+    <a href="index.html">Home</a>
+    <a href="book.html">Book</a>
+    <a href="stays.html">Stays</a>
+    <a href="cars.html">Cars</a>
+    <a href="cruises.html">Cruises</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+  <div class="container crimson-text-regular">
+    <div class="side"><p>Find flights</p></div>
+    <div class="main">
+      <form id="flightsForm">
+        <label>Trip
+          <select name="trip">
+            <option value="oneway">One-way</option>
+            <option value="round">Round-trip</option>
+          </select>
+        </label>
+        <div class="row">
+          <label>Origin <input name="origin" type="text" required></label>
+          <label>Destination <input name="destination" type="text" required></label>
+        </div>
+        <div class="row">
+          <label>Departure <input name="depart" type="date" required></label>
+          <label>Return <input name="returnDate" type="date"></label>
+        </div>
+        <div style="margin-top:8px">
+          <span class="passenger-icon" id="passengerIcon">👤 Passengers</span>
+          <div class="passenger-popup" id="passengerPopup">
+            <label>Adults <input name="adults" type="number" value="1" min="0"></label>
+            <label>Children <input name="children" type="number" value="0" min="0"></label>
+            <label>Infants <input name="infants" type="number" value="0" min="0"></label>
+          </div>
+        </div>
+        <button type="submit">Search</button>
+      </form>
+      <div id="flightsErrors"></div>
+      <div id="flightsResult"></div>
+    </div>
+  </div>
+  <footer class="footer crimson-text-regular">Project Partners : Chinmayee Kale, Himanshu Goswami, Atman Italiya</footer>
+  <script src="scripts.js"></script>
+  <script>
+    (function(){
+      const icon = document.getElementById('passengerIcon');
+      const popup = document.getElementById('passengerPopup');
+      icon.addEventListener('click',()=>{ popup.classList.toggle('show'); });
+      document.addEventListener('click', (e)=>{
+        if(!icon.contains(e.target) && !popup.contains(e.target)) popup.classList.remove('show');
+      });
+    })();
+  </script>
+</body>
+</html>

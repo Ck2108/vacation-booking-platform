@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Stays</title>
+  <link rel="stylesheet" href="mystyle.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+</head>
+<body class="crimson-text-regular">
+  <div class="header">
+    <h1>Stays</h1>
+    <div id="datetime"></div>
+  </div>
+  <div class="nav">
+    <a href="index.html">Home</a>
+  <a href="book.html">Book</a>
+    <a href="stays.html">Stays</a>
+    <a href="cars.html">Cars</a>
+    <a href="cruises.html">Cruises</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+  <div class="container">
+    <div class="side"><p>Search accommodations</p></div>
+    <div class="main">
+      <form id="staysForm">
+        <label>City <input name="city" type="text" required></label>
+        <div class="row">
+          <label>Check-in <input name="checkin" type="date" required></label>
+          <label>Check-out <input name="checkout" type="date" required></label>
+        </div>
+        <div class="row">
+          <label>Adults <input name="adults" type="number" min="0" value="1"></label>
+          <label>Children <input name="children" type="number" min="0" value="0"></label>
+          <label>Infants <input name="infants" type="number" min="0" value="0"></label>
+        </div>
+        <button type="submit">Search</button>
+      </form>
+      <div id="staysErrors"></div>
+      <div id="staysResult"></div>
+    </div>
+  </div>
+  <div class="footer">Project Partners : Chinmayee Kale, Himanshu Goswami, Atman Italiya</div>
+  <script src="scripts.js"></script>
+</body>
+</html>

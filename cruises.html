@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Cruises</title>
+  <link rel="stylesheet" href="mystyle.css" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+</head>
+<body class="crimson-text-regular">
+  <div class="header">
+    <h1>Cruises</h1>
+    <div id="datetime"></div>
+  </div>
+  <div class="nav">
+    <a href="index.html">Home</a>
+  <a href="book.html">Book</a>
+    <a href="stays.html">Stays</a>
+    <a href="cars.html">Cars</a>
+    <a href="cruises.html">Cruises</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+  <div class="container">
+    <div class="side"><p>Cruise filters</p></div>
+    <div class="main">
+      <form id="cruiseForm">
+        <label>Destination <input name="destination" type="text" required placeholder="Alaska, Bahamas, Europe, Mexico"></label>
+        <div class="row">
+          <label>Departure between <input name="departStart" type="date" required></label>
+          <label>and <input name="departEnd" type="date" required></label>
+        </div>
+        <label>Duration (days)
+          <input name="minDur" type="number" value="3" min="1"> to <input name="maxDur" type="number" value="14" min="1">
+        </label>
+        <div class="row">
+          <label>Adults <input name="adults" type="number" min="0" value="1"></label>
+          <label>Children <input name="children" type="number" min="0" value="0"></label>
+          <label>Infants <input name="infants" type="number" min="0" value="0"></label>
+        </div>
+        <button type="submit">Search</button>
+      </form>
+      <div id="cruiseErrors"></div>
+      <div id="cruiseResult"></div>
+    </div>
+  </div>
+  <div class="footer">Project Partners : Chinmayee Kale, Himanshu Goswami, Atman Italiya</div>
+  <script>
+    $(function(){
+      $('#cruiseForm').on('submit',function(e){
+        e.preventDefault();
+        const dest = $.trim(this.destination.value);
+        const ds = this.departStart.value; const de = this.departEnd.value;
+        const minDate = new Date('2024-09-01'); const maxDate = new Date('2024-12-01');
+        const errors = [];
+        const dstart = new Date(ds); const dend = new Date(de);
+        if(!ds) errors.push('Departure start is required');
+        if(!de) errors.push('Departure end is required');
+        if(ds && (dstart < minDate || dstart > maxDate)) errors.push('Departure start must be between Sep 1 and Dec 1, 2024');
+        if(de && (dend < minDate || dend > maxDate)) errors.push('Departure end must be between Sep 1 and Dec 1, 2024');
+        const allowed = ['alaska','bahamas','europe','mexico'];
+        if(!dest) errors.push('Destination is required');
+        else if(!allowed.includes(dest.toLowerCase())) errors.push('Destination must be Alaska, Bahamas, Europe, or Mexico');
+        const mind = Number(this.minDur.value); const maxd = Number(this.maxDur.value);
+        if(isNaN(mind) || isNaN(maxd)) errors.push('Duration values must be numbers');
+        else{
+          if(mind < 3) errors.push('Minimum duration cannot be less than 3 days');
+          if(maxd > 10) errors.push('Maximum duration cannot be greater than 10 days');
+          if(mind > maxd) errors.push('Minimum duration cannot exceed maximum duration');
+        }
+        const adults = Number(this.adults.value); const children = Number(this.children.value); const infants = Number(this.infants.value);
+        if(isNaN(adults) || isNaN(children) || isNaN(infants) || adults < 0 || children < 0 || infants < 0) errors.push('Guest numbers must be non-negative');
+        const guestCount = adults + children; 
+        if(guestCount === 0){
+          if(infants > 0) errors.push('Infants must be accompanied by at least one adult');
+          else errors.push('Please enter at least one adult or child');
+        }
+        if(infants > 0 && adults === 0) errors.push('Infants must be accompanied by at least one adult');
+
+        const out = $('#cruiseErrors').empty();
+        if(errors.length){ errors.forEach(function(x){ out.append($('<p>').addClass('error').text(x));}); return false; }
+        const rooms = guestCount > 0 ? Math.ceil(guestCount / 2) : 0;
+        $('#cruiseResult').html(`<div class='result'><strong>Cruise Search</strong><br/>Destination: ${dest}<br/>Departure between ${ds} and ${de}<br/>Duration: ${mind} to ${maxd} days<br/>Adults: ${adults}, Children: ${children}, Infants: ${infants}<br/>Rooms needed: ${rooms}</div>`);
+        return true;
+      });
+    });
+  </script>
+  <script src="scripts.js"></script>
+</body>
+</html>
